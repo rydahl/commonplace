@@ -13,7 +13,10 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Intel runner: GitHub's arm64 macOS runners are often too busy to pick a
+    # job up within its 15 minutes, and the job is then cancelled unstarted.
+    # It builds the same universal app (both targets below).
+    runs-on: macos-15-intel
     permissions:
       contents: write
     env:
